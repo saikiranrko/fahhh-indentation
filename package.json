@@ -1,0 +1,118 @@
+{
+    "name": "fahhh-indentation-alert",
+    "displayName": "Fahhh! Indentation Alert",
+    "description": "Plays a dramatic 'Fahhh' sound whenever indentation errors are detected in your code. Never commit bad indentation again!",
+    "version": "1.0.0",
+    "publisher": "SaikiranRko",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Other",
+        "Linters"
+    ],
+    "keywords": [
+        "indentation",
+        "sound",
+        "alert",
+        "fahhh",
+        "funny",
+        "tabs",
+        "spaces",
+        "lint",
+        "formatting"
+    ],
+    "icon": "media/icon.png",
+    "galleryBanner": {
+        "color": "#1a1a2e",
+        "theme": "dark"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/saikiranrko/fahhh-indentation"
+    },
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "fahhhIndentation.toggle",
+                "title": "Fahhh: Toggle Sound On/Off"
+            },
+            {
+                "command": "fahhhIndentation.testSound",
+                "title": "Fahhh: Test Sound"
+            },
+            {
+                "command": "fahhhIndentation.checkNow",
+                "title": "Fahhh: Check Current File"
+            }
+        ],
+        "configuration": {
+            "title": "Fahhh! Indentation Alert",
+            "properties": {
+                "fahhhIndentation.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable/disable the Fahhh sound"
+                },
+                "fahhhIndentation.cooldownSeconds": {
+                    "type": "number",
+                    "default": 3,
+                    "description": "Minimum seconds between Fahhh sounds (prevents spamming)"
+                },
+                "fahhhIndentation.volume": {
+                    "type": "number",
+                    "default": 50,
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Volume of the Fahhh sound (0-100)"
+                },
+                "fahhhIndentation.detectMixedIndentation": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Detect mixed tabs and spaces"
+                },
+                "fahhhIndentation.detectInconsistentIndentation": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Detect inconsistent indentation levels"
+                },
+                "fahhhIndentation.detectLinterErrors": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "React to indentation-related linter diagnostics"
+                },
+                "fahhhIndentation.triggerOnSave": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Check indentation when saving a file"
+                },
+                "fahhhIndentation.triggerOnType": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Check indentation while typing (with cooldown)"
+                },
+                "fahhhIndentation.showStatusBar": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show Fahhh status in the status bar"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "package": "npx -y @vscode/vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.80.0",
+        "typescript": "^5.3.0",
+        "@vscode/vsce": "^3.0.0"
+    }
+}
